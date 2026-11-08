@@ -1,144 +1,20 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MISUMEH // REROUTING</title>
-    
-    <meta http-equiv="refresh" content="5; url=/" />
-
-    <style>
-        :root {
-            --bg: #050505;
-            --accent: #9d4edd; /* Cyber-purple accent */
-            --text-main: #ffffff;
-            --text-dim: #888;
-            --grid: rgba(255, 255, 255, 0.03);
-        }
-
-        body {
-            background-color: var(--bg);
-            background-image: linear-gradient(var(--grid) 1px, transparent 1px),
-                              linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-            background-size: 50px 50px;
-            color: var(--text-main);
-            font-family: 'Helvetica', 'Arial', sans-serif;
-            margin: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            height: 100vh;
-            text-transform: uppercase;
-            overflow: hidden;
-        }
-
-        body::before {
-            content: " ";
-            display: block;
-            position: absolute;
-            top: 0; left: 0; bottom: 0; right: 0;
-            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), 
-                        linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
-            z-index: 2;
-            background-size: 100% 2px, 3px 100%;
-            pointer-events: none;
-        }
-
-        .container { 
-            text-align: left; 
-            max-width: 800px;
-            padding: 20px;
-            z-index: 3;
-        }
-
-        .brand-header {
-            font-size: 0.7rem;
-            letter-spacing: 5px;
-            color: var(--accent);
-            margin-bottom: 10px;
-            font-weight: bold;
-        }
-
-        .hero-text {
-            font-size: clamp(4rem, 10vw, 8rem);
-            font-weight: 900;
-            line-height: 0.85;
-            margin: 0;
-            letter-spacing: -4px;
-        }
-
-        .outline {
-            color: transparent;
-            -webkit-text-stroke: 1px rgba(255,255,255,0.4);
-        }
-
-        .status {
-            font-size: 0.85rem;
-            line-height: 1.5;
-            color: var(--text-dim);
-            margin: 20px 0 40px 0;
-            border-left: 2px solid var(--accent);
-            padding-left: 15px;
-            text-transform: none; /* Makes the paragraph easier to read */
-        }
-
-        .nav {
-            display: flex;
-            gap: 20px;
-        }
-
-        .btn {
-            text-decoration: none;
-            color: var(--text-main);
-            border: 1px solid rgba(255,255,255,0.1);
-            padding: 15px 40px;
-            font-size: 0.8rem;
-            font-weight: bold;
-            transition: all 0.2s ease;
-            background: rgba(255,255,255,0.02);
-            text-transform: uppercase;
-        }
-
-        .btn:hover {
-            background: var(--text-main);
-            color: var(--bg);
-            border-color: var(--text-main);
-            box-shadow: 0 0 20px rgba(255,255,255,0.2);
-        }
-
-        .btn-active {
-            background: var(--accent);
-            border-color: var(--accent);
-        }
-        
-        /* Simple blinking cursor animation for the timer feel */
-        .blink {
-            animation: blinker 1s linear infinite;
-        }
-        @keyframes blinker {
-            50% { opacity: 0; }
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090510">
+  <meta http-equiv="refresh" content="5; url=/">
+  <title>Page Not Found — Misumeh</title>
+  <meta name="description" content="This page could not be found. Return to the Misumeh Minecraft texture pack archive.">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-<div class="container">
-    <div class="brand-header">MISUMEH</div>
-    
-    <h1 class="hero-text">
-        LOST IN<br>
-        <span class="outline">TRANSIT</span>
-    </h1>
-
-    <div class="status">
-        The pack you are looking for is still here, but this specific link is dead.<br>
-        Rerouting you to the main archive in <span class="blink" style="color: var(--text-main); font-weight: bold;">5 seconds...</span>
-    </div>
-    
-    <div class="nav">
-        <a href="/" class="btn btn-active">TAKE ME THERE NOW</a>
-    </div>
-</div>
-
+  <main class="not-found">
+    <p class="eyebrow">Misumeh · 404</p>
+    <h1>This page is out of the picture.</h1>
+    <p>The pack may have moved, but the archive is still here. Head back now, or you’ll be redirected in a few seconds.</p>
+    <a class="button-primary" href="/">Return to the archive <span aria-hidden="true">↗</span></a>
+  </main>
 </body>
 </html>
