@@ -31,9 +31,7 @@
     </button>
     <nav class="nav-actions" aria-label="Main navigation">
       <a class="nav-link" href="#gallery">Browse archive</a>
-      <a class="nav-cta" href="#membership">Free &amp; supporter packs</a>
-      <a class="icon-link" href="https://discord.gg/BGB66CWGnj" target="_blank" rel="noopener noreferrer" aria-label="Join Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.7 5.3a18 18 0 0 0-4.4-1.4l-.6 1.2a16 16 0 0 0-5.4 0l-.6-1.2a18 18 0 0 0-4.4 1.4C1.5 9.4.7 13.4 1.1 17.4a18 18 0 0 0 5.4 2.7l1.2-2a11 11 0 0 1-1.9-.9l.5-.4a12 12 0 0 0 11.4 0l.5.4a11 11 0 0 1-1.9.9l1.2 2a18 18 0 0 0 5.4-2.7c.5-4.7-.8-8.7-3.2-12.1ZM8.7 14.8c-1.1 0-2-1-2-2.2s.9-2.2 2-2.2 2 1 2 2.2-.9 2.2-2 2.2Zm6.6 0c-1.1 0-2-1-2-2.2s.9-2.2 2-2.2 2 1 2 2.2-.9 2.2-2 2.2Z"/></svg></a>
-      <a class="icon-link" href="https://www.patreon.com/cw/MisuPacks" target="_blank" rel="noopener noreferrer" aria-label="Visit Patreon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.8 2.5a7.5 7.5 0 1 0 0 15 7.5 7.5 0 0 0 0-15ZM3 2.5h3.5v19H3z"/></svg></a>
+      <a class="nav-cta" href="#membership">Compare tiers</a>
     </nav>
   </header>
 
@@ -41,26 +39,21 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="page-wrapper hero-layout">
         <div class="hero-copy">
-          <p class="eyebrow">A Minecraft texture archive · Java + Bedrock</p>
-          <h1 id="hero-title">Your worlds,<br><span>reimagined.</span></h1>
-          <p class="hero-desc">Anime-inspired texture packs built around the characters and series you love. Find a pack, check the preview, and choose your edition.</p>
+          <p class="eyebrow">Anime texture packs for Minecraft</p>
+          <h1 id="hero-title">Your anime.<br><span>In Minecraft.</span></h1>
+          <p class="hero-desc">Anime character packs for Java and Bedrock. Find your favorite, choose your edition, and load in.</p>
           <div class="hero-actions">
-            <a class="button-primary" href="#gallery">Find your next pack <span aria-hidden="true">↘</span></a>
-            <a class="button-secondary" href="#membership">See membership</a>
+            <a class="button-primary" href="#gallery">Browse packs <span aria-hidden="true">↘</span></a>
+            <a class="button-secondary" href="#membership">Get direct downloads</a>
           </div>
           <div class="hero-stats" aria-label="Archive statistics">
-            <div class="hero-stat"><strong id="packsTotal">—</strong><span>Available packs</span></div>
-            <div class="hero-stat"><strong id="nsfwTotal">—</strong><span>18+ editions</span></div>
+            <div class="hero-stat"><strong id="packsTotal">—</strong><span>Packs</span></div>
             <div class="hero-stat"><strong id="charTotal">—</strong><span>Characters</span></div>
-          </div>
-          <div class="hero-trust">
-            <span><strong id="archiveProofTotal">—</strong> Minecraft packs in the live archive</span>
-            <a href="https://discord.gg/BGB66CWGnj" target="_blank" rel="noopener noreferrer">Join the Discord community ↗</a>
-            <a href="https://www.patreon.com/cw/MisuPacks" target="_blank" rel="noopener noreferrer">Creator updates on Patreon ↗</a>
           </div>
         </div>
         <a class="hero-art" id="heroFeatureLink" href="#gallery" aria-label="Explore featured texture pack">
-          <img id="heroImage" src="" alt="Featured pack preview" fetchpriority="high">
+          <img id="heroImage" alt="Featured pack preview" fetchpriority="high">
+          <span class="hero-art-fallback media-fallback">Loading featured art…</span>
           <span class="hero-art-caption"><strong id="heroFeatureName">Explore the archive</strong><span id="heroFeatureOrigin">Featured pack</span></span>
         </a>
       </div>
@@ -70,12 +63,12 @@
       <div class="page-wrapper discovery-inner">
         <div class="discovery-heading">
           <p class="section-label">The collection</p>
-          <h2>Search by character, series, or resolution.</h2>
+          <h2>Find a pack by character, series, or resolution.</h2>
         </div>
         <div class="discovery-actions">
           <div class="search-wrap">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
-            <input id="searchInput" class="search-input" type="search" placeholder="Try ‘Blue Archive’ or ‘16x’" aria-label="Search texture packs" autocomplete="off">
+            <input id="searchInput" class="search-input" type="search" placeholder="Search a series, character, or resolution" aria-label="Search texture packs" autocomplete="off">
           </div>
           <button id="nsfwToggle" class="nsfw-toggle" type="button" aria-pressed="false"><span class="nsfw-dot" aria-hidden="true"></span><span class="nsfw-label">NSFW packs</span></button>
         </div>
@@ -84,7 +77,10 @@
 
     <section class="gallery" id="gallery" aria-labelledby="archive-title">
       <div class="page-wrapper">
-        <div class="archive-heading"><h2 id="archive-title">Browse the archive</h2><p id="resultCount" class="archive-count" aria-live="polite">Loading packs…</p></div>
+        <div class="archive-heading">
+          <div class="archive-heading-copy"><h2 id="archive-title">Browse the archive</h2><p id="resultCount" class="archive-count" aria-live="polite">Loading packs…</p></div>
+          <a class="archive-member-cta" href="#membership"><span>Want direct downloads?</span><strong>Skip shorteners · compare member access ↓</strong></a>
+        </div>
         <div class="pack-grid" id="discoveryGrid" aria-live="polite"></div>
         <div class="load-more-wrap"><button id="loadMoreBtn" class="button-secondary" type="button" hidden>Show more packs <span aria-hidden="true">↓</span></button></div>
       </div>
@@ -93,21 +89,18 @@
     <section id="membership" class="membership" aria-labelledby="membership-title">
       <div class="page-wrapper">
         <div class="membership-intro">
-          <div><p class="section-label">Go direct</p><h2 id="membership-title">More access.<br>Less waiting.</h2></div>
-          <p>Choose a membership for direct downloads, exclusive releases, or the complete archive. Every plan supports the ongoing work behind the packs.</p>
+          <div><p class="section-label">Made with your support</p><h2 id="membership-title">Back the next<br>character pack.</h2></div>
+          <p>Nightly is the full library with free NSFW packs and direct access. Choose Modern for current SFW packs, or Classics to add the archive and skies.</p>
         </div>
         <div class="subscription-grid">
           <article class="sub-card">
-            <img class="sub-thumb" src="https://c10.patreonusercontent.com/4/patreon-media/p/reward/28297996/06171f6a9e064e5ab29e5ce49b5d330c/eyJ3Ijo0MDB9/1.png?token-hash=R8io04pSQHwL7j0kTe0pqpyaCqEjY5ncE1Jyv23dLS4%3D" alt="Modern membership tier preview" loading="lazy">
-            <div class="sub-body"><span class="sub-tag">Modern · SFW</span><h3 class="sub-title">The SFW library</h3><div class="sub-price"><strong>$9.99</strong><span>/ month</span></div><p class="sub-desc">Instant access to the SFW collection with direct links and modern-version updates.</p><ul class="sub-features"><li>Access to the SFW anime texture archive</li><li>Direct downloads without shorteners</li><li>New releases and member updates</li></ul><div class="sub-card-footer"><a class="button-primary" href="https://www.patreon.com/cw/MisuPacks" target="_blank" rel="noopener noreferrer">Choose Modern ↗</a></div></div>
+            <div class="sub-body"><div class="sub-tier-head"><span class="sub-tag">Modern · SFW</span></div><h3 class="sub-title">Current SFW library.</h3><p class="sub-outcome">Direct downloads for every current SFW pack.</p><div class="sub-price"><strong>$9.99</strong><span>/ month</span></div><ul class="sub-features"><li>Full current SFW library</li><li>Direct links · no shorteners</li><li>New packs + version updates</li></ul><div class="sub-card-footer"><a class="button-primary" href="https://www.patreon.com/cw/MisuPacks" target="_blank" rel="noopener noreferrer">Get Modern SFW access ↗</a></div></div>
+          </article>
+          <article class="sub-card sub-card-featured">
+            <div class="sub-body"><div class="sub-tier-head"><span class="sub-tag">Nightly · 18+</span><span class="sub-recommended">Most popular · best value</span></div><h3 class="sub-title">Full library + free NSFW packs.</h3><p class="sub-outcome">Modern + Classics, free NSFW packs, and direct access.</p><div class="sub-price"><strong>$19.99</strong><span>/ month</span></div><ul class="sub-features"><li>Modern + Classics libraries</li><li>Free NSFW packs + eligible 18+ editions</li><li>Direct access + Discord perks</li></ul><div class="sub-card-footer"><a class="button-primary" href="https://www.patreon.com/cw/MisuPacks" target="_blank" rel="noopener noreferrer">Join Nightly · free NSFW ↗</a></div></div>
           </article>
           <article class="sub-card">
-            <img class="sub-thumb" src="https://c10.patreonusercontent.com/4/patreon-media/p/reward/28438405/8f7cea85bf224fa08c828b613712a5c1/eyJ3Ijo0MDB9/1.png?token-hash=My6nuSPAajxocnLM5Mzf_BlKt5x_ZJHa3EQrZnnbhW8%3D" alt="Classics membership tier preview" loading="lazy">
-            <div class="sub-body"><span class="sub-tag">Classics · Archive</span><h3 class="sub-title">The complete back-catalog</h3><div class="sub-price"><strong>$14.99</strong><span>/ month</span></div><p class="sub-desc">For collectors who want the classic archive and the benefits included in Modern.</p><ul class="sub-features"><li>Includes all Modern benefits</li><li>Access to classic sky overlays</li><li>Monthly shop credits, per Patreon tier</li></ul><div class="sub-card-footer"><a class="button-primary" href="https://www.patreon.com/cw/MisuPacks" target="_blank" rel="noopener noreferrer">Choose Classics ↗</a></div></div>
-          </article>
-          <article class="sub-card">
-            <img class="sub-thumb" src="https://c10.patreonusercontent.com/4/patreon-media/p/reward/28438409/4e5b9d9eb5074de6a5b82d8278f097a2/eyJ3Ijo0MDB9/1.png?token-hash=5LKVqFmiwj7bTdr5mrRE5-CTlI2eUtYD0Iadj9Rezpo%3D" alt="Nightly membership tier preview" loading="lazy">
-            <div class="sub-body"><span class="sub-tag">Nightly · 18+</span><h3 class="sub-title">The full collection</h3><div class="sub-price"><strong>$19.99</strong><span>/ month</span></div><p class="sub-desc">The full eligible archive, including adult editions for members aged 18 and over.</p><ul class="sub-features"><li>Includes Modern and Classics benefits</li><li>Access to eligible 18+ pack editions</li><li>Exclusive Discord community perks</li></ul><div class="sub-card-footer"><a class="button-primary" href="https://www.patreon.com/cw/MisuPacks" target="_blank" rel="noopener noreferrer">Choose Nightly ↗</a></div></div>
+            <div class="sub-body"><div class="sub-tier-head"><span class="sub-tag">Classics</span></div><h3 class="sub-title">Modern + classic archive.</h3><p class="sub-outcome">Keep current packs and add classic packs with sky overlays.</p><div class="sub-price"><strong>$14.99</strong><span>/ month</span></div><ul class="sub-features"><li>Everything in Modern</li><li>Classic packs + sky overlays</li><li>Shop credits on eligible tiers</li></ul><div class="sub-card-footer"><a class="button-primary" href="https://www.patreon.com/cw/MisuPacks" target="_blank" rel="noopener noreferrer">Get Classics + skies ↗</a></div></div>
           </article>
         </div>
       </div>
@@ -116,7 +109,7 @@
     <dialog class="preview-dialog" id="previewDialog" aria-labelledby="previewTitle">
       <div class="preview-dialog-inner">
         <button class="preview-close" id="previewClose" type="button" aria-label="Close preview">×</button>
-        <div class="preview-image-wrap"><img class="preview-image" id="previewImage" alt=""></div>
+        <div class="preview-image-wrap"><img class="preview-image" id="previewImage" alt=""><span class="media-fallback" aria-hidden="true">Loading preview…</span></div>
         <div class="preview-toolbar">
           <div class="preview-caption"><strong id="previewTitle"></strong><span id="previewOrigin"></span></div>
           <div class="preview-controls">
@@ -131,7 +124,7 @@
   <footer class="footer">
     <div class="page-wrapper">
       <div class="footer-content">
-        <div class="footer-brand"><h2>MISU<span class="brand-mark">MEH</span></h2><p>Anime-inspired texture packs for Minecraft, made to bring your favorite worlds into the game.</p><ul><li><a href="https://www.youtube.com/@MisuPacks" target="_blank" rel="noopener noreferrer">YouTube</a></li><li><a href="https://www.instagram.com/misumehh/" target="_blank" rel="noopener noreferrer">Instagram</a></li><li><a href="https://x.com/Misumeh" target="_blank" rel="noopener noreferrer">X / Twitter</a></li><li><a href="https://www.tiktok.com/@misumehh" target="_blank" rel="noopener noreferrer">TikTok</a></li></ul></div>
+        <div class="footer-brand"><h2>MISU<span class="brand-mark">MEH</span></h2><p>Built by Misumeh for anime fans who want their favorites in Minecraft.</p><ul><li><a href="https://www.youtube.com/@MisuPacks" target="_blank" rel="noopener noreferrer">YouTube</a></li><li><a href="https://www.instagram.com/misumehh/" target="_blank" rel="noopener noreferrer">Instagram</a></li><li><a href="https://x.com/Misumeh" target="_blank" rel="noopener noreferrer">X / Twitter</a></li><li><a href="https://www.tiktok.com/@misumehh" target="_blank" rel="noopener noreferrer">TikTok</a></li></ul></div>
         <div class="footer-links">
           <div class="footer-section"><h3>Explore</h3><ul><li><a href="#gallery">Browse packs</a></li><li><a href="#membership">Membership</a></li><li><a href="https://discord.gg/BGB66CWGnj" target="_blank" rel="noopener noreferrer">Discord community</a></li><li><a href="https://www.patreon.com/cw/MisuPacks" target="_blank" rel="noopener noreferrer">Support on Patreon</a></li></ul></div>
           <div class="footer-section"><h3>Information</h3><ul><li><a href="terms.html">Terms of service</a></li><li><a href="privacy.html">Privacy policy</a></li></ul></div>
