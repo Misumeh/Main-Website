@@ -1,17 +1,19 @@
 const catalog = {
   packs: [],
   nsfwOnly: false,
+  holidayOnly: false,
   visibleCount: 9,
   query: '',
-  featuredId: null,
-  visiblePacks: [],
-  previewIndex: 0
+  featuredId: null
 };
 const imageLoadTimers = new WeakMap();
 
 const escapeHTML = (value = '') => String(value).replace(/[&<>"']/g, character => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
 })[character]);
+const displayPackName = value => String(value || '').replace(/\s*\(Christmas\)/gi, '').trim();
+const isChristmasEdition = pack => pack.holidayEdition === true || /\(Christmas\)/i.test(String(pack.name || ''));
+const christmasEditionTag = () => '<span class="holiday-edition-tag"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.5v13M2.4 4.25l11.2 7.5M13.6 4.25l-11.2 7.5M5.7 2.8 8 4.1l2.3-1.3M5.7 13.2 8 11.9l2.3 1.3M2.9 7.1 3 9.8l-2.1 1.4M13.1 7.1 13 9.8l2.1 1.4"/></svg>Christmas Edition</span>';
 
 function setImageState(image, frame, state, message = '') {
   const timer = imageLoadTimers.get(image);
@@ -27,11 +29,6 @@ function setImageState(image, frame, state, message = '') {
     if (status && message) status.textContent = message;
     else if (!status) fallback.textContent = message;
     fallback.hidden = state === 'media-loaded';
-  }
-  if (frame.matches('.preview-trigger')) {
-    const name = image.alt.replace(/ texture pack preview$/, '');
-    frame.disabled = state === 'media-missing';
-    frame.setAttribute('aria-label', state === 'media-missing' ? 'Preview unavailable' : `Quick preview: ${name}`);
   }
 }
 
@@ -66,7 +63,8 @@ function artworkFallback(pack, status = 'Loading artwork…') {
   const resolution = pack.tags?.res || 'Character edition';
   return `<span class="media-fallback" aria-hidden="true">
     <span class="media-fallback-mark">M</span>
-    <span class="media-fallback-content"><strong>${escapeHTML(pack.name)}</strong><span>${escapeHTML(origin)} · ${escapeHTML(resolution)}</span><small class="media-fallback-status">${escapeHTML(status)}</small></span>
+    <svg class="media-fallback-tree" viewBox="0 0 48 56" focusable="false"><path d="m24 2-10 14h6L8 30h9L4 44h40L31 30h9L28 16h6z"/><path class="fallback-trunk" d="M21 42h6v12h-6z"/><circle class="fallback-bauble" cx="24" cy="12" r="2"/><circle class="fallback-bauble-red" cx="17" cy="31" r="2.5"/><circle class="fallback-bauble-gold" cx="31" cy="38" r="2"/></svg>
+    <span class="media-fallback-content"><strong>${escapeHTML(displayPackName(pack.name))}</strong><span>${escapeHTML(origin)} · ${escapeHTML(resolution)}</span><small class="media-fallback-status">${escapeHTML(status)}</small></span>
   </span>`;
 }
 
@@ -96,12 +94,23 @@ function toggleNSFW() {
   renderCatalog();
 }
 
+function toggleHoliday() {
+  catalog.holidayOnly = !catalog.holidayOnly;
+  const button = document.getElementById('holidayToggle');
+  button.setAttribute('aria-pressed', String(catalog.holidayOnly));
+  button.querySelector('.holiday-label').textContent = catalog.holidayOnly ? 'Holiday only' : 'Holiday packs';
+  catalog.visibleCount = 9;
+  renderCatalog();
+}
+
 function filteredPacks() {
   const query = catalog.query.trim().toLocaleLowerCase();
   return catalog.packs.filter(pack => {
     const tags = pack.tags || {};
     const values = [pack.name, pack.id, ...Object.values(tags)].map(value => String(value || '').toLocaleLowerCase());
-    return (!query || values.some(value => value.includes(query))) && (!catalog.nsfwOnly || Boolean(pack.links?.nsfw));
+    return (!query || values.some(value => value.includes(query)))
+      && (!catalog.nsfwOnly || Boolean(pack.links?.nsfw))
+      && (!catalog.holidayOnly || pack.holidayEdition === true);
   });
 }
 
@@ -116,7 +125,6 @@ function renderCatalog() {
   });
   const matches = filteredPacks();
   const visible = matches.slice(0, catalog.visibleCount);
-  catalog.visiblePacks = visible.filter(pack => isSafeImageURL(pack.thumb));
 
   count.textContent = `${matches.length} ${matches.length === 1 ? 'pack' : 'packs'}`;
   loadMore.hidden = matches.length <= catalog.visibleCount;
@@ -126,8 +134,11 @@ function renderCatalog() {
     return;
   }
 
-  grid.innerHTML = visible.map(pack => {
+  grid.innerHTML = visible.map((pack, itemIndex) => {
     const tags = pack.tags || {};
+    const holidayEdition = pack.holidayEdition === true;
+    const christmasEdition = isChristmasEdition(pack);
+    const displayName = displayPackName(pack.name) || 'Untitled pack';
     const image = isSafeImageURL(pack.thumb) ? escapeHTML(pack.thumb) : '';
     const resolution = tags.res || 'Texture pack';
     const editions = [
@@ -137,20 +148,25 @@ function renderCatalog() {
     const hasFreeDownload = Boolean(pack.links?.j189 || pack.links?.bedrock);
     const hasPatreonAccess = Boolean(pack.links?.j121 || pack.links?.nsfw);
     const access = pack.links?.nsfw
-      ? hasFreeDownload ? 'Free + Nightly 18+' : 'Nightly · free 18+'
+      ? hasFreeDownload ? 'Free SFW · 18+ member' : 'Member 18+ edition'
       : hasFreeDownload && hasPatreonAccess
-        ? 'Free + member'
-      : hasFreeDownload ? 'Free · ad-supported' : 'Member edition';
-    const previewIndex = catalog.visiblePacks.findIndex(item => String(item.id) === String(pack.id));
-    return `<article class="pack-item">
-      ${image ? `<button class="preview-trigger pack-viz media-pending" type="button" data-preview-index="${previewIndex}" aria-label="Quick preview: ${escapeHTML(pack.name)}">
-        <img src="${image}" alt="${escapeHTML(pack.name)} texture pack preview" loading="lazy" decoding="async">
-        ${artworkFallback(pack)}
-      </button>` : `<div class="pack-viz media-missing" role="img" aria-label="Preview unavailable">${artworkFallback(pack, 'Artwork unavailable')}</div>`}
-      <div class="pack-meta">
-        <div class="pack-title"><span>${escapeHTML(tags.origin || 'Original pack')}</span><h3><a class="pack-detail-link" href="pack.html?id=${encodeURIComponent(pack.id)}">${escapeHTML(pack.name || 'Untitled pack')}</a></h3></div>
-        <div class="pack-tags"><p>${escapeHTML(resolution)} · ${escapeHTML(editions)}</p><p>${escapeHTML(access)}</p><a class="pack-arrow" href="pack.html?id=${encodeURIComponent(pack.id)}" aria-label="See downloads for ${escapeHTML(pack.name)}">See editions ↗</a></div>
-      </div>
+        ? 'Free SFW · member edition'
+      : hasFreeDownload ? 'Free SFW edition' : 'Member edition';
+    const detailURL = `pack.html?id=${encodeURIComponent(pack.id)}`;
+    return `<article class="pack-item${holidayEdition ? ' pack-item-holiday' : ''}">
+      <a class="pack-card-link" href="${detailURL}" aria-label="Open ${escapeHTML(displayName)} pack details">
+        <div class="pack-artwork">
+          ${image ? `<div class="pack-viz media-pending">
+          <img src="${image}" alt="${escapeHTML(displayName)} texture pack preview" loading="${itemIndex < 9 ? 'eager' : 'lazy'}" fetchpriority="${itemIndex < 3 ? 'high' : 'auto'}" decoding="async">
+          ${artworkFallback(pack)}
+          </div>` : `<div class="pack-viz media-missing">${artworkFallback(pack, 'Artwork unavailable')}</div>`}
+        </div>
+        <div class="pack-meta">
+          <div class="pack-title"><span>${escapeHTML(tags.origin || 'Original pack')}</span><h3>${escapeHTML(displayName)}</h3>${christmasEdition ? christmasEditionTag() : ''}</div>
+          <div class="pack-tags"><p>${escapeHTML(resolution)} · ${escapeHTML(editions)}</p><p>${escapeHTML(access)}</p><span class="pack-arrow">See editions ↗</span></div>
+        </div>
+      </a>
+      ${holidayEdition ? '<svg class="pack-holiday-hat" viewBox="0 0 52 38" aria-hidden="true" focusable="false"><path class="hat-shadow" d="M5 27C9 15 22 6 37 6l8 18c-10-3-24 0-37 7-4 2-6-1-3-4Z"/><path class="hat-red" d="M7 25C11 13 23 5 38 6c-4 8-2 14 7 18-11-2-24 1-37 7-4 1-5-2-1-6Z"/><path class="hat-fur" d="M5 27c12-6 28-8 40-3l2 7c-13-4-27-2-39 4-4 1-6-5-3-8Z"/><circle class="hat-pom" cx="40" cy="6" r="5"/></svg>' : ''}
     </article>`;
   }).join('');
 
@@ -159,30 +175,6 @@ function renderCatalog() {
     beginImageLoad(image, frame);
     watchImage(image, frame);
   });
-}
-
-function showPreview(index) {
-  const packs = catalog.visiblePacks;
-  if (!packs.length) return;
-  catalog.previewIndex = (index + packs.length) % packs.length;
-  const pack = packs[catalog.previewIndex];
-  const dialog = document.getElementById('previewDialog');
-  const image = document.getElementById('previewImage');
-  const frame = image.closest('.preview-image-wrap');
-  beginImageLoad(image, frame);
-  image.src = pack.thumb;
-  if (image.complete && image.naturalWidth > 0) setImageState(image, frame, 'media-loaded');
-  image.alt = `${pack.name} Minecraft texture pack preview`;
-  document.getElementById('previewTitle').textContent = pack.name;
-  document.getElementById('previewOrigin').textContent = [pack.tags?.origin, pack.tags?.res].filter(Boolean).join(' · ');
-  document.getElementById('previewPackLink').href = `pack.html?id=${encodeURIComponent(pack.id)}`;
-  document.getElementById('previewPrevious').disabled = packs.length < 2;
-  document.getElementById('previewNext').disabled = packs.length < 2;
-  if (!dialog.open) dialog.showModal();
-}
-
-function stepPreview(direction) {
-  showPreview(catalog.previewIndex + direction);
 }
 
 async function initCatalog() {
@@ -198,7 +190,7 @@ async function initCatalog() {
     document.getElementById('packsTotal').textContent = catalog.packs.length;
     document.getElementById('charTotal').textContent = uniqueCharacters.size;
 
-    const featured = catalog.packs.find(pack => isSafeImageURL(pack.thumb));
+    const featured = catalog.packs.find(pack => pack.id === 'Hayase Nagatoro Christmas' && isSafeImageURL(pack.thumb));
     if (featured) {
       catalog.featuredId = featured.id;
       const heroImage = document.getElementById('heroImage');
@@ -225,22 +217,12 @@ document.getElementById('searchInput').addEventListener('input', event => {
   renderCatalog();
 });
 document.getElementById('nsfwToggle').addEventListener('click', toggleNSFW);
+document.getElementById('holidayToggle').addEventListener('click', toggleHoliday);
 document.getElementById('loadMoreBtn').addEventListener('click', () => {
   catalog.visibleCount += 9;
   renderCatalog();
 });
-document.getElementById('discoveryGrid').addEventListener('click', event => {
-  const trigger = event.target.closest('.preview-trigger');
-  if (trigger) showPreview(Number(trigger.dataset.previewIndex));
-});
-document.getElementById('previewClose').addEventListener('click', () => document.getElementById('previewDialog').close());
-document.getElementById('previewPrevious').addEventListener('click', () => stepPreview(-1));
-document.getElementById('previewNext').addEventListener('click', () => stepPreview(1));
-document.getElementById('previewDialog').addEventListener('click', event => {
-  if (event.target === event.currentTarget) event.currentTarget.close();
-});
 watchImage(document.getElementById('heroImage'), document.querySelector('.hero-art'));
-watchImage(document.getElementById('previewImage'), document.querySelector('.preview-image-wrap'));
 document.querySelector('.nav-toggle').addEventListener('click', () => {
   const isOpen = document.querySelector('.top-nav').classList.contains('nav-open');
   setMenu(!isOpen);
@@ -248,8 +230,6 @@ document.querySelector('.nav-toggle').addEventListener('click', () => {
 document.querySelectorAll('.nav-actions a').forEach(link => link.addEventListener('click', () => setMenu(false)));
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape') setMenu(false);
-  if (document.getElementById('previewDialog').open && event.key === 'ArrowLeft') stepPreview(-1);
-  if (document.getElementById('previewDialog').open && event.key === 'ArrowRight') stepPreview(1);
 });
 
 initCatalog();
